@@ -1,36 +1,50 @@
+
 class Solution {
-    static ArrayList<String> res = new ArrayList<>();
-    static String[] mapping = {
-        "",     
-        "",     
-        "abc",  
-        "def",  
-        "ghi",  
-        "jkl",  
-        "mno",  
-        "pqrs", 
-        "tuv",  
-        "wxyz"  
-    };
+    static List<String> ans;
 
     public List<String> letterCombinations(String digits) {
-        res.clear(); 
-        if (digits.isEmpty()) return res;
-        return pad("", digits);
+        ans = new ArrayList<>();
+
+        HashMap<Character, String> mapping = new HashMap<>();
+
+        if (digits.length() == 0) {
+            return ans;
+        }
+
+        mapping.put('2', "abc");
+        mapping.put('3', "def");
+        mapping.put('4', "ghi");
+        mapping.put('5', "jkl");
+        mapping.put('6', "mno");
+        mapping.put('7', "pqrs");
+        mapping.put('8', "tuv");
+        mapping.put('9', "wxyz");
+
+        String curr_str = "";
+
+        helper(0, digits, mapping, curr_str);
+
+        return ans;
     }
 
-    static ArrayList<String> pad(String p, String up) {
-        if (up.isEmpty()) {
-            res.add(p);
-            return res;
+    void helper(int idx, String digit,
+                Map<Character, String> mapping,
+                String curr_str) {
+
+        if (idx == digit.length()) {
+            ans.add(curr_str);
+            return;
         }
 
-        int digit = up.charAt(0) - '0';
-        String letters = mapping[digit];
+        char ch = digit.charAt(idx);
 
-        for (char ch : letters.toCharArray()) {
-            pad(p + ch, up.substring(1));
+        for (char letter : mapping.get(ch).toCharArray()) {
+
+            curr_str = curr_str + letter;
+
+            helper(idx + 1, digit, mapping, curr_str);
+
+            curr_str = curr_str.substring(0, curr_str.length() - 1);
         }
-        return res;
     }
 }
